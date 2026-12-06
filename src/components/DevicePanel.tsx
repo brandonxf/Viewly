@@ -32,7 +32,7 @@ export default function DevicePanel({ custom, enabled, onToggle, onAdd, onRemove
   }
 
   return (
-    <aside className="device-panel">
+    <aside className="device-panel" aria-label="Dispositivos">
       <h2>Dispositivos</h2>
       {GROUPS.map((g) => {
         const list = all.filter((d) => d.group === g)
@@ -46,7 +46,7 @@ export default function DevicePanel({ custom, enabled, onToggle, onAdd, onRemove
                 <span>{d.name}</span>
                 <small>{d.width}×{d.height}</small>
                 {d.group === 'custom' && (
-                  <button type="button" className="x" title="Quitar" onClick={(e) => { e.preventDefault(); onRemove(d.id) }}><Icon name="close" size={12} /></button>
+                  <button type="button" className="x" title="Quitar" aria-label={`Quitar ${d.name}`} onClick={(e) => { e.preventDefault(); onRemove(d.id) }}><Icon name="close" size={12} /></button>
                 )}
               </label>
             ))}
@@ -62,12 +62,12 @@ export default function DevicePanel({ custom, enabled, onToggle, onAdd, onRemove
       </section>
       <form className="add-device" onSubmit={submit}>
         <h3>Añadir dispositivo</h3>
-        <input placeholder="Nombre" value={name} onChange={(e) => setName(e.target.value)} />
+        <input aria-label="Nombre del dispositivo" placeholder="Nombre" value={name} onChange={(e) => setName(e.target.value)} />
         <div className="row">
-          <input type="number" placeholder="Ancho" min={200} max={4000} value={w} onChange={(e) => setW(e.target.value)} required />
-          <input type="number" placeholder="Alto" min={200} max={4000} value={h} onChange={(e) => setH(e.target.value)} required />
+          <input type="number" aria-label="Ancho en píxeles" placeholder="Ancho" min={200} max={4000} value={w} onChange={(e) => setW(e.target.value)} required />
+          <input type="number" aria-label="Alto en píxeles" placeholder="Alto" min={200} max={4000} value={h} onChange={(e) => setH(e.target.value)} required />
         </div>
-        <button type="submit">Añadir</button>
+        <button type="submit" className="btn">Añadir</button>
       </form>
     </aside>
   )

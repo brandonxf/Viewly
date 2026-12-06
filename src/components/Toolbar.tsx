@@ -29,10 +29,13 @@ export default function Toolbar({ url, onSubmitUrl, onReload, zoom, onZoom, sync
 
   return (
     <header className="toolbar">
-      <div className="brand">
-        <span className="logo" aria-hidden="true" />
+      <h1 className="brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+          <rect x="2.5" y="4.5" width="14" height="10" rx="1.5" />
+          <rect x="13" y="8.5" width="8.5" height="11" rx="1.5" />
+        </svg>
         Viewly
-      </div>
+      </h1>
       <form
         className="url-form"
         onSubmit={(e) => {
@@ -40,19 +43,22 @@ export default function Toolbar({ url, onSubmitUrl, onReload, zoom, onZoom, sync
           onSubmitUrl(draft)
         }}
       >
-        <Icon name="globe" />
-        <input
-          id="url"
-          aria-label="URL del proyecto"
-          value={draft}
-          placeholder="localhost:5173 o 5173"
-          spellCheck={false}
-          onChange={(e) => setDraft(e.target.value)}
-        />
+        <div className="field-wrap">
+          <Icon name="globe" />
+          <input
+            id="url"
+            aria-label="URL del proyecto"
+            value={draft}
+            placeholder="localhost:5173 o 5173"
+            spellCheck={false}
+            autoComplete="off"
+            onChange={(e) => setDraft(e.target.value)}
+          />
+        </div>
         <button type="submit" className="primary">Abrir</button>
       </form>
       <div className="actions">
-        <button type="button" className="icon-btn" onClick={onReload} disabled={!url} title="Recargar (R)">
+        <button type="button" className="icon-btn" onClick={onReload} disabled={!url} title="Recargar (R)" aria-label="Recargar frames">
           <Icon name="reload" />
         </button>
         <div className="segmented" role="group" aria-label="Zoom" title="Atajo F: Ajustar">
@@ -60,7 +66,7 @@ export default function Toolbar({ url, onSubmitUrl, onReload, zoom, onZoom, sync
             <button
               key={String(o.value)}
               type="button"
-              className={o.value === zoom ? 'on' : ''}
+              aria-pressed={o.value === zoom}
               onClick={() => onZoom(o.value)}
             >
               {o.label}
@@ -72,7 +78,7 @@ export default function Toolbar({ url, onSubmitUrl, onReload, zoom, onZoom, sync
           <span className="track" />
           Sync
         </label>
-        <button type="button" className="icon-btn" onClick={() => setQr(true)} disabled={!url} title="Abrir en un teléfono (QR)">
+        <button type="button" className="icon-btn" onClick={() => setQr(true)} disabled={!url} title="Abrir en un teléfono (QR)" aria-label="Abrir en un teléfono con código QR">
           <Icon name="qr" />
         </button>
         <HelpPanel />

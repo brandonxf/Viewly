@@ -123,17 +123,17 @@ export default function App() {
         <main className="stage" ref={stageRef}>
           {!url && (
             <div className="empty">
-              <h1>Ve tu proyecto en todos los dispositivos</h1>
-              <p>Escribe la URL de tu servidor de desarrollo para empezar.</p>
+              <h2>Abre tu proyecto</h2>
+              <p>Escribe la URL de tu servidor de desarrollo en la barra superior para verlo a la vez en varios dispositivos.</p>
               {ports.length > 0 && (
-                <p>
-                  Servidores detectados:{' '}
+                <div className="detected">
+                  <span>Servidores detectados</span>
                   {ports.map((p) => (
                     <button key={p} type="button" className="chip" onClick={() => setUrl(String(p))}>
                       localhost:{p}
                     </button>
                   ))}
-                </p>
+                </div>
               )}
             </div>
           )}

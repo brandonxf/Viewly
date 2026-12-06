@@ -41,7 +41,7 @@ export default function DeviceFrame({ device, url, scale, rotated, reloadKey, on
       padding: `${pad.top * scale}px ${pad.right * scale}px ${pad.bottom * scale}px ${pad.left * scale}px`,
       background: ring,
       borderRadius: 46 * scale,
-      boxShadow: `0 0 0 ${1.5 * scale}px ${edge}, var(--shadow)`,
+      boxShadow: `0 0 0 ${1.5 * scale}px ${edge}, var(--shadow-device)`,
     }
     screenStyle = { borderRadius: 2 * scale, boxShadow: 'none' }
     const place = (r: Rect) => (rotated ? rotateRect(r, bw) : r)
@@ -53,7 +53,7 @@ export default function DeviceFrame({ device, url, scale, rotated, reloadKey, on
     const b = frame.bezel * scale
     screenStyle = {
       borderRadius: frame.radius * scale,
-      boxShadow: `0 0 0 ${b}px ${ring}, 0 0 0 ${b + 1.5 * scale}px ${edge}, var(--shadow)`,
+      boxShadow: `0 0 0 ${b}px ${ring}, 0 0 0 ${b + 1.5 * scale}px ${edge}, var(--shadow-device)`,
     }
     const cut = cutoutRect(frame.cutout, device.width)
     if (cut) parts.push({ key: 'cutout', className: `part cutout ${frame.cutout}`, rect: rotated ? rotateRect(cut, device.width) : cut })
@@ -66,7 +66,7 @@ export default function DeviceFrame({ device, url, scale, rotated, reloadKey, on
         <button
           type="button"
           className="icon-btn sm"
-          title="Captura de pantalla"
+          title="Captura de pantalla" aria-label={`Captura de ${device.name}`}
           onClick={() => {
             if (!boxRef.current) return
             captureElement(boxRef.current, `viewly-${device.id}-${w}x${h}.png`).catch(() => setHint(true))
@@ -74,7 +74,7 @@ export default function DeviceFrame({ device, url, scale, rotated, reloadKey, on
         >
           <Icon name="camera" size={14} />
         </button>
-        {onRotate && <button type="button" className="icon-btn sm" onClick={onRotate} title="Rotar"><Icon name="rotate" size={14} /></button>}
+        {onRotate && <button type="button" className="icon-btn sm" onClick={onRotate} title="Rotar" aria-label={`Rotar ${device.name}`}><Icon name="rotate" size={14} /></button>}
       </figcaption>
       {slider && (
         <input
