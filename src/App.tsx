@@ -6,7 +6,7 @@ import { useDevPorts } from './hooks/useDevPorts'
 import { useFitScale } from './hooks/useFitScale'
 import DevicePanel from './components/DevicePanel'
 import DeviceFrame from './components/DeviceFrame'
-import { DEVICES, type Device } from './devices'
+import { DEVICES, frameExtra, type Device } from './devices'
 
 function initialUrl(): string {
   const q = new URLSearchParams(window.location.search).get('url')
@@ -64,7 +64,11 @@ export default function App() {
     group: 'custom',
     enabledByDefault: false,
   }
-  const sizes = active.map((d) => (rotated.includes(d.id) ? { w: d.height, h: d.width } : { w: d.width, h: d.height }))
+  const sizes = active.map((d) => {
+    const r = rotated.includes(d.id)
+    const extra = frameExtra(d.group === 'phone' ? d.frame : undefined, r)
+    return { w: (r ? d.height : d.width) + extra.w, h: (r ? d.width : d.height) + extra.h }
+  })
   if (freeOn) sizes.push({ w: freeW, h: 800 })
   const fit = useFitScale(stageRef, sizes)
   const scale = zoom === 'fit' ? fit : zoom

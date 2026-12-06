@@ -139,12 +139,13 @@ button.primary:hover { background: #fff; }
 /* Marcos de dispositivo: el borde se dibuja con sombras y no altera el layout */
 .device { position: relative; width: max-content; }
 .device .frame-box { border: 0; }
-.device.phone .frame-box { border-radius: 34px; box-shadow: 0 0 0 9px #15171c, 0 0 0 10.5px #3a3e49, var(--shadow); }
 .device.tablet .frame-box { border-radius: 22px; box-shadow: 0 0 0 12px #15171c, 0 0 0 13.5px #3a3e49, var(--shadow); }
 .device.desktop .frame-box { border-radius: 8px; box-shadow: 0 0 0 6px #15171c, 0 0 0 7.5px #3a3e49, var(--shadow); }
 .device.custom .frame-box { border-radius: 10px; box-shadow: 0 0 0 6px #15171c, 0 0 0 7.5px #3a3e49, var(--shadow); }
-.island { position: absolute; left: 50%; transform: translateX(-50%); background: #000; z-index: 2; pointer-events: none; }
-.device:has(.island) .frame-box { border-radius: 34px; }
+.device .part { position: absolute; z-index: 2; pointer-events: none; }
+.device .cutout { background: #000; box-shadow: 0 0 0 1px #2a2d36; }
+.device .speaker { background: #2a2d36; }
+.device .home-btn { border: 2px solid #3a3e49; box-sizing: border-box; }
 .capture-hint { max-width: 320px; font-size: 12px; color: var(--muted); margin: 0; }
 .capture-hint button { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; }
 
